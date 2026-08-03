@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eventia · Gestionamos experiencias, conectamos personas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#F44B3F; --ink:#0D0D0D; --cream:#FAF7F2; --gray:#5F5E5A;
+    --lgray:#9B95A6; --line:#ECE8E1; --green:#04342C; --greenmid:#1D9E75;
+    --greenlt:#E1F5EE; --greentx:#0F6E56; --greenac:#5DCAA5;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  a{text-decoration:none;color:inherit}
+  .eyebrow{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--coral);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-0.02em;line-height:1.1}
+
+  /* dots isotipo */
+  .dots{display:inline-block;vertical-align:middle}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:0.5px solid var(--line)}
+  .nav-in{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;max-width:1120px;margin:0 auto}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:23px}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:14.5px;color:var(--gray)}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{background:var(--coral);color:#fff;padding:10px 22px;border-radius:24px;font-size:14px;font-weight:500;border:none;cursor:pointer;transition:.2s}
+  .btn:hover{background:#d83a2f}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:#333}
+  .btn-ghost{background:transparent;border:0.5px solid #C7C3BA;color:var(--ink)}
+  .btn-ghost:hover{background:var(--cream)}
+  .nav-toggle{display:none;background:none;border:none;font-size:24px;cursor:pointer}
+
+  /* HERO */
+  .hero{padding:96px 0 72px;text-align:center}
+  .hero h1{font-size:clamp(38px,6vw,60px);max-width:720px;margin:22px auto 0}
+  .hero p{font-size:18px;color:var(--gray);max-width:480px;margin:24px auto 0}
+  .hero-cta{display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+  .hero-cta a{padding:14px 30px;border-radius:26px;font-size:15px;font-weight:500}
+
+  /* STATS */
+  .stats{background:var(--cream);border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)}
+  .stats-in{display:flex;justify-content:space-around;flex-wrap:wrap;gap:18px;padding:24px 28px;max-width:1120px;margin:0 auto;font-size:14.5px;color:var(--gray)}
+  .stats b{color:var(--ink)}
+
+  /* SECTION */
+  section{padding:72px 0}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(28px,4vw,38px);margin-top:10px}
+  .sec-head p{color:var(--gray);max-width:460px;margin:12px auto 0}
+
+  /* SERVICES */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{border:0.5px solid var(--line);border-radius:14px;padding:26px 24px;transition:.2s;background:#fff}
+  .card:hover{border-color:#d9d2c7;transform:translateY(-2px)}
+  .card .ic{font-size:26px;color:var(--coral)}
+  .card h3{font-family:var(--sans);font-weight:600;font-size:17px;margin-top:14px;letter-spacing:0}
+  .card p{font-size:14px;color:var(--gray);margin-top:7px;line-height:1.55}
+
+  /* METHOD */
+  .method{background:var(--cream)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{background:#fff;border:0.5px solid var(--line);border-radius:14px;padding:22px 20px}
+  .step .n{font-size:13px;color:var(--coral);font-weight:600}
+  .step h3{font-family:var(--sans);font-weight:600;font-size:16px;margin-top:8px;letter-spacing:0}
+  .step p{font-size:13px;color:var(--gray);margin-top:5px;line-height:1.5}
+
+  /* SELVA */
+  .selva{display:grid;grid-template-columns:0.95fr 1.05fr;min-height:420px}
+  .selva-tx{background:var(--green);color:#fff;padding:72px 56px;display:flex;flex-direction:column;justify-content:center}
+  .selva-tx .eyebrow{color:var(--greenac)}
+  .selva-tx h2{color:#fff;font-size:38px;margin-top:14px}
+  .selva-tx p{color:#9FE1CB;margin-top:16px;font-size:16px;line-height:1.65;max-width:400px}
+  .selva-tx a{margin-top:28px;border:0.5px solid var(--greenac);color:#fff;padding:13px 26px;border-radius:26px;font-size:14px;width:fit-content}
+  .selva-tx a:hover{background:rgba(255,255,255,.08)}
+  .selva-img{background:var(--greenlt);display:flex;align-items:center;justify-content:center;color:var(--greentx)}
+  .selva-img .ph{text-align:center}
+  .selva-img .ph svg{width:56px;height:56px}
+
+  /* ALCANCE */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .pillar{background:var(--cream);border:0.5px solid var(--line);border-radius:14px;padding:28px 26px}
+  .pillar .pdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+  .pillar h3{font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:0;display:inline;margin-left:8px}
+  .pillar p{font-size:14px;color:var(--gray);margin-top:12px;line-height:1.6}
+
+  /* TESTIMONIALS */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .quote{border:0.5px solid var(--line);border-radius:14px;padding:24px}
+  .quote p{font-family:var(--serif);font-size:16px;line-height:1.5;color:var(--ink)}
+  .quote .who{font-size:13px;color:var(--gray);margin-top:14px;font-family:var(--sans)}
+
+  /* CTA */
+  .cta-band{background:var(--ink);color:#fff;text-align:center;padding:80px 28px}
+  .cta-band h2{color:#fff;font-size:clamp(30px,4vw,42px)}
+  .cta-band p{color:#c7c3ba;max-width:420px;margin:14px auto 0}
+  .cta-band .cta-wa{display:inline-block;margin-top:28px;background:var(--coral);color:#fff;padding:15px 36px;border-radius:26px;font-weight:500}
+  .cta-band .cta-wa:hover{background:#d83a2f}
+  .cta-contacts{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:14px;color:#c7c3ba}
+  .cta-contacts span{display:inline-flex;align-items:center;gap:7px}
+  .cta-contacts i{color:var(--coral)}
+
+  /* FOOTER */
+  footer{padding:48px 0 40px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px}
+  .foot .tag{font-size:11px;color:var(--lgray);letter-spacing:2px;margin-top:12px}
+  .foot-col{display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:var(--gray)}
+  .foot-col b{color:var(--ink);font-weight:600;font-family:var(--sans)}
+  .foot-cols{display:flex;gap:48px;flex-wrap:wrap}
+  .foot-bottom{border-top:0.5px solid var(--line);margin-top:36px;padding-top:20px;font-size:12.5px;color:var(--lgray);text-align:center}
+
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .nav-toggle{display:block}
+    .grid3,.grid4,.quotes,.grid2{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="iso" viewBox="0 0 34 34">
+    <circle cx="11" cy="14" r="5" fill="#F44B3F"/>
+    <circle cx="11" cy="23" r="3.5" fill="#F44B3F"/>
+    <circle cx="19.5" cy="9.5" r="2.4" fill="#F44B3F"/>
+    <circle cx="25" cy="14.5" r="2" fill="#F44B3F"/>
+    <circle cx="27" cy="22" r="1.7" fill="#F44B3F"/>
+    <circle cx="23" cy="27" r="2.1" fill="#F44B3F"/>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo"><svg class="dots" width="30" height="30"><use href="#iso"/></svg><span>eventia</span></a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#metodo">Cómo trabajamos</a>
+      <a href="#alcance">Qué incluye</a>
+      <a href="#contacto" class="btn">Cotizar</a>
+    </div>
+    <button class="nav-toggle" aria-label="Menú">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Gestionadora de eventos · Posadas, Misiones</div>
+    <h1>Gestionamos experiencias, conectamos personas</h1>
+    <p>Escuchamos tu idea, la convertimos en una experiencia y coordinamos a los mejores de la región. Vos solo la disfrutás.</p>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn-dark" style="background:var(--ink);color:#fff">Empezar mi evento</a>
+      <a href="#metodo" class="btn-ghost">Ver cómo trabajamos</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stats-in">
+    <span><b>7</b> tipos de evento</span>
+    <span><b>+40</b> proveedores aliados</span>
+    <span><b>100%</b> coordinación integral</span>
+    <span><b>1</b> equipo que se ocupa de todo</span>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Servicios</div>
+      <h2>Un evento para cada ocasión</h2>
+      <p>Coordinamos proveedores, logística, diseño de experiencia y supervisión integral, sea cual sea el evento.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><i class="ic ti ti-confetti"></i><h3>Sociales</h3><p>Casamientos, 15 años, aniversarios y fiestas familiares.</p></div>
+      <div class="card"><i class="ic ti ti-briefcase"></i><h3>Corporativos</h3><p>Lanzamientos, capacitaciones, rondas de negocios y fiestas de empresa.</p></div>
+      <div class="card"><i class="ic ti ti-trophy"></i><h3>Deportivos</h3><p>Torneos de fútbol, pádel y otras disciplinas, con sponsors e inscripciones.</p></div>
+      <div class="card"><i class="ic ti ti-microphone-2"></i><h3>Congresos y profesionales</h3><p>Jornadas, seminarios y rondas de negocios, con acreditaciones.</p></div>
+      <div class="card"><i class="ic ti ti-confetti"></i><h3>Estudiantiles y shows</h3><p>Fiestas de egresados, recepciones, recitales y espectáculos.</p></div>
+      <div class="card"><i class="ic ti ti-gift"></i><h3>Regalos empresariales</h3><p>Souvenirs, kits corporativos y merchandising para todo evento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" class="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Cómo trabajamos</div>
+      <h2>De tu idea a una experiencia inolvidable</h2>
+      <p>Un método de 8 pasos que ordena todo el camino, desde la primera charla hasta el recuerdo.</p>
+    </div>
+    <div class="grid4">
+      <div class="step"><div class="n">01</div><h3>Escucha</h3><p>Reunión de descubrimiento con brief guiado.</p></div>
+      <div class="step"><div class="n">02</div><h3>Entendimiento</h3><p>Te devolvemos por escrito lo que entendimos.</p></div>
+      <div class="step"><div class="n">03</div><h3>Exploración</h3><p>Diseñamos el concepto y los caminos creativos.</p></div>
+      <div class="step"><div class="n">04</div><h3>Ensamble</h3><p>Cotizamos proveedores y armamos la propuesta.</p></div>
+      <div class="step"><div class="n">05</div><h3>Encuentro</h3><p>Presentamos la propuesta como una historia.</p></div>
+      <div class="step"><div class="n">06</div><h3>Ejecución</h3><p>Contrato, seña y producción con checklist.</p></div>
+      <div class="step"><div class="n">07</div><h3>Experiencia</h3><p>El día del evento: supervisión total y plan B.</p></div>
+      <div class="step"><div class="n">08</div><h3>Eco</h3><p>Cierre, recuerdo, testimonio y mejora.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="alcance">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">El alcance</div>
+      <h2>Qué incluye nuestro servicio</h2>
+      <p>Nos ocupamos de todo lo que un evento necesita, en cuatro frentes.</p>
+    </div>
+    <div class="grid2">
+      <div class="pillar"><span class="pdot" style="background:var(--coral)"></span><h3>Coordinación de proveedores</h3><p>Seleccionamos, cotizamos y coordinamos salón, catering, ambientación, sonido, fotografía y cada rubro, con proveedores calificados por nosotros.</p></div>
+      <div class="pillar"><span class="pdot" style="background:#2D7EF7"></span><h3>Gestión logística</h3><p>Cronogramas, permisos, transporte, montaje y desmontaje. Todo con tiempos y responsables definidos para que nada quede librado al azar.</p></div>
+      <div class="pillar"><span class="pdot" style="background:#1D9E75"></span><h3>Diseño de experiencias</h3><p>Pensamos el evento como un recorrido emocional: la llegada, los momentos clave y el cierre. Cada detalle tiene una intención.</p></div>
+      <div class="pillar"><span class="pdot" style="background:#7C5CFF"></span><h3>Supervisión integral</h3><p>El día del evento estamos presentes de principio a fin, con un coordinador responsable y un plan B para cada imprevisto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="regalos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Confianza</div>
+      <h2>Nos ocupamos de cada detalle</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote"><p>"Coordinaron todo nuestro casamiento sin que tengamos que preocuparnos por nada."</p><div class="who">Familia Giménez · Casamiento</div></div>
+      <div class="quote"><p>"Organizaron el lanzamiento de nuestro producto de punta a punta. Impecable y a tiempo."</p><div class="who">Empresa Regional · Corporativo</div></div>
+      <div class="quote"><p>"Organizaron nuestro torneo de pádel de punta a punta. Impecable."</p><div class="who">Club Deportivo · Torneo</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band" id="contacto">
+  <h2>¿Tenés un evento en mente?</h2>
+  <p>Contanos qué imaginás y te armamos una propuesta a medida, sin compromiso.</p>
+  <a href="https://wa.me/5493760000000" class="cta-wa">Escribinos por WhatsApp</a>
+  <div class="cta-contacts">
+    <span><i class="ti ti-world"></i> www.eventia.com.ar</span>
+    <span><i class="ti ti-brand-instagram"></i> @eventia.eventos</span>
+    <span><i class="ti ti-brand-facebook"></i> eventia.eventos</span>
+    <span><i class="ti ti-mail"></i> hola@eventia.com.ar</span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo"><svg class="dots" width="26" height="26"><use href="#iso"/></svg><span>eventia</span></a>
+        <div class="tag">GESTIONAMOS EXPERIENCIAS, CONECTAMOS PERSONAS</div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col"><b>Servicios</b><a href="#servicios">Sociales</a><a href="#servicios">Corporativos</a><a href="#servicios">Deportivos</a></div>
+        <div class="foot-col"><b>Empresa</b><a href="#">Nosotros</a><a href="#metodo">Cómo trabajamos</a><a href="#alcance">Qué incluye</a></div>
+        <div class="foot-col"><b>Contacto</b><span>Posadas, Misiones</span><span>hola@eventia.com.ar</span><a href="https://wa.me/5493760000000">WhatsApp +54 9 376 000-0000</a></div>
+        <div class="foot-col"><b>Redes</b><a href="#">Instagram @eventia.eventos</a><a href="#">Facebook eventia.eventos</a><a href="#">www.eventia.com.ar</a></div>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 eventia · Proyecto familiar · Posadas, Misiones, Argentina</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.nav-toggle').addEventListener('click',function(){
+    var l=document.querySelector('.nav-links');
+    l.style.display = (l.style.display==='flex')?'none':'flex';
+    l.style.position='absolute';l.style.top='60px';l.style.right='28px';
+    l.style.flexDirection='column';l.style.background='#fff';
+    l.style.padding='16px 20px';l.style.borderRadius='12px';
+    l.style.border='0.5px solid #ECE8E1';l.style.gap='14px';
+  });
+</script>
+</body>
+</html>
